@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ciesc57qgon4y"]
+
+[ext_resource type="Script" uid="uid://d4f7cbkd52wh1" path="res://Scripts/bubble.gd" id="1_eykqe"]
+[ext_resource type="Texture2D" uid="uid://dj65df13ieauj" path="res://Assets/bubble.svg" id="1_qgs0j"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eykqe"]
+atlas = ExtResource("1_qgs0j")
+region = Rect2(0, 0, 245, 245)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgs0j"]
+atlas = ExtResource("1_qgs0j")
+region = Rect2(0, 245, 245, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bh8k8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eykqe")
+}],
+"loop": true,
+"name": &"Alive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qgs0j")
+}],
+"loop": true,
+"name": &"Dead",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1a31p"]
+radius = 89.358826
+
+[node name="Bubble" type="Area2D" unique_id=1168991569 groups=["Bubble"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_eykqe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1845595839]
+sprite_frames = SubResource("SpriteFrames_bh8k8")
+animation = &"Dead"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676587832]
+shape = SubResource("CircleShape2D_1a31p")

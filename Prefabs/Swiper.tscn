@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cbd2055lefgrg"]
+
+[ext_resource type="Script" uid="uid://mphtghv6geen" path="res://Scripts/swiper.gd" id="1_wvu7m"]
+[ext_resource type="Texture2D" uid="uid://onc7vr7se878" path="res://Assets/swiper.svg" id="2_4rbk6"]
+[ext_resource type="AudioStream" uid="uid://3d5wlyw8vlc6" path="res://Sound/tanweraman-paper-rip-fast-252617.mp3" id="3_4rbk6"]
+[ext_resource type="AudioStream" uid="uid://xgvwa2xayr7j" path="res://Sound/PaperSlicerOST.mp3" id="4_74lmt"]
+[ext_resource type="AudioStream" uid="uid://but2ye5bubhrk" path="res://Sound/universfield-bubble-pop-06-351337.mp3" id="4_qqnbk"]
+
+[node name="Node2D" type="Node2D" unique_id=1099350373]
+script = ExtResource("1_wvu7m")
+
+[node name="Active" type="Sprite2D" parent="." unique_id=62234004]
+texture_filter = 1
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("2_4rbk6")
+
+[node name="Passive" type="Sprite2D" parent="." unique_id=810871635]
+visible = false
+modulate = Color(1, 1, 1, 0.27450982)
+texture_filter = 1
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("2_4rbk6")
+
+[node name="PaperCutSFX" type="AudioStreamPlayer" parent="." unique_id=1694387785]
+stream = ExtResource("3_4rbk6")
+pitch_scale = 2.5
+bus = &"SFX"
+
+[node name="BubblePopSFX" type="AudioStreamPlayer" parent="." unique_id=1135786032]
+stream = ExtResource("4_qqnbk")
+bus = &"SFX"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1017702423]
+stream = ExtResource("4_74lmt")
+autoplay = true
+bus = &"Music"
+parameters/looping = true

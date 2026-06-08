@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://bfnj22vfhbj7q"]
+
+[ext_resource type="Script" uid="uid://cxlsamqisdje8" path="res://Scripts/change_db.gd" id="1_4hxq3"]
+[ext_resource type="Script" uid="uid://bu7btrrb3pfoa" path="res://Scripts/change_scene.gd" id="1_flfri"]
+[ext_resource type="Script" uid="uid://dqjqwubl018l3" path="res://Scripts/set_mouse_visible.gd" id="1_yrknh"]
+[ext_resource type="Texture2D" uid="uid://wrjcsxjcujd" path="res://Assets/background_menu.svg" id="4_w1nw0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_exjrg"]
+font_size = 196
+
+[sub_resource type="LabelSettings" id="LabelSettings_yex6u"]
+font_size = 96
+
+[sub_resource type="LabelSettings" id="LabelSettings_fv8yg"]
+font_size = 64
+
+[node name="LevelMenu" type="Control" unique_id=87938005]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_yrknh")
+
+[node name="Title" type="Label" parent="." unique_id=1775621811]
+layout_mode = 0
+offset_top = 75.0
+offset_right = 1920.0
+offset_bottom = 501.0
+text = "Settings"
+label_settings = SubResource("LabelSettings_exjrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Control" parent="." unique_id=1494557011]
+anchors_preset = 0
+offset_left = 580.0
+offset_top = 697.0
+offset_right = 620.0
+offset_bottom = 737.0
+script = ExtResource("1_flfri")
+change_to_scene = "res://Scenes/LevelMenu.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=891461590]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="MainMenu" unique_id=1224214766]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="MainMenu" unique_id=1159295833]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_yex6u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Music" type="Control" parent="." unique_id=362371617]
+anchors_preset = 0
+offset_left = 468.0
+offset_top = 412.0
+offset_right = 508.0
+offset_bottom = 452.0
+
+[node name="Label" type="Label" parent="Music" unique_id=2032715100]
+layout_mode = 0
+offset_right = 1016.0
+offset_bottom = 44.0
+text = "Music"
+label_settings = SubResource("LabelSettings_fv8yg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="Music" unique_id=2004658067]
+layout_mode = 0
+offset_top = 88.0
+offset_right = 1016.0
+offset_bottom = 132.0
+max_value = 1.0
+step = 0.001
+value = 0.4
+script = ExtResource("1_4hxq3")
+bus_to_change = "Music"
+
+[node name="SFX" type="Control" parent="." unique_id=1536155665]
+anchors_preset = 0
+offset_left = 468.0
+offset_top = 529.0
+offset_right = 508.0
+offset_bottom = 569.0
+
+[node name="Label" type="Label" parent="SFX" unique_id=5528810]
+layout_mode = 0
+offset_right = 1016.0
+offset_bottom = 44.0
+text = "SFX"
+label_settings = SubResource("LabelSettings_fv8yg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SFX" unique_id=2011555932]
+layout_mode = 0
+offset_top = 88.0
+offset_right = 1016.0
+offset_bottom = 132.0
+max_value = 1.0
+step = 0.001
+value = 0.6
+script = ExtResource("1_4hxq3")
+bus_to_change = "SFX"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1700400130]
+z_index = -99
+layout_mode = 0
+offset_left = -90.0
+offset_top = -949.0
+offset_right = 704.0
+offset_bottom = 174.0
+scale = Vector2(2.645, 2.645)
+mouse_filter = 2
+texture = ExtResource("4_w1nw0")
+
+[connection signal="pressed" from="MainMenu/Button" to="MainMenu" method="_on_button_pressed"]
+[connection signal="value_changed" from="Music/HSlider" to="Music/HSlider" method="_on_value_changed"]
+[connection signal="value_changed" from="SFX/HSlider" to="SFX/HSlider" method="_on_value_changed"]

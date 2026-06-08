@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://3rjow2joltlr"]
+
+[ext_resource type="Shader" uid="uid://cvhyepq6g8fp1" path="res://Shaders/paper.gdshader" id="1_3lrak"]
+[ext_resource type="Texture2D" uid="uid://cn6daqaoxqxjg" path="res://Assets/paper1.svg" id="2_trhu3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3lrak"]
+resource_local_to_scene = true
+shader = ExtResource("1_3lrak")
+shader_parameter/paper_num = false
+shader_parameter/cut_start_x = 1.0
+shader_parameter/cut_start_y = 0.0
+shader_parameter/cut_end_x = 0.0
+shader_parameter/cut_end_y = 1.0
+
+[node name="CutSprite1" type="Sprite2D" unique_id=611265166]
+material = SubResource("ShaderMaterial_3lrak")
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_trhu3")

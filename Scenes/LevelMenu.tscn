@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://c687nwmvpjv0g"]
+
+[ext_resource type="Script" uid="uid://bu7btrrb3pfoa" path="res://Scripts/change_scene.gd" id="1_exjrg"]
+[ext_resource type="Script" uid="uid://dqjqwubl018l3" path="res://Scripts/set_mouse_visible.gd" id="1_u100e"]
+[ext_resource type="Texture2D" uid="uid://wrjcsxjcujd" path="res://Assets/background_menu.svg" id="3_osod7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_exjrg"]
+font_size = 196
+
+[sub_resource type="LabelSettings" id="LabelSettings_yex6u"]
+font_size = 96
+
+[node name="LevelMenu" type="Control" unique_id=87938005]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_u100e")
+
+[node name="Title" type="Label" parent="." unique_id=1775621811]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 95.0
+offset_right = 1921.0
+offset_bottom = 521.0
+text = "Paper Slicer"
+label_settings = SubResource("LabelSettings_exjrg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayGame" type="Control" parent="." unique_id=1344701247]
+anchors_preset = 0
+offset_left = 572.0
+offset_top = 490.0
+offset_right = 612.0
+offset_bottom = 530.0
+script = ExtResource("1_exjrg")
+change_to_scene = "res://Scenes/GameScene.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="PlayGame" unique_id=520321756]
+layout_mode = 0
+offset_left = -324.0
+offset_top = -15.0
+offset_right = 1123.0
+offset_bottom = 208.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="PlayGame" unique_id=55556778]
+layout_mode = 0
+offset_left = -319.0
+offset_top = -10.0
+offset_right = 1117.0
+offset_bottom = 208.0
+
+[node name="Label" type="Label" parent="PlayGame" unique_id=1171839583]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Play Game"
+label_settings = SubResource("LabelSettings_yex6u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Control" parent="." unique_id=1494557011]
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 698.0
+offset_right = 288.0
+offset_bottom = 738.0
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_exjrg")
+change_to_scene = "res://Scenes/Settings.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="Settings" unique_id=891461590]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="Settings" unique_id=1224214766]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="Settings" unique_id=1159295833]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Settings"
+label_settings = SubResource("LabelSettings_yex6u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Instructions" type="Control" parent="." unique_id=12674100]
+anchors_preset = 0
+offset_left = 971.0
+offset_top = 698.0
+offset_right = 1011.0
+offset_bottom = 738.0
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_exjrg")
+change_to_scene = "res://Scenes/Instructions.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="Instructions" unique_id=97494072]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="Instructions" unique_id=811567959]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="Instructions" unique_id=2021967004]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Instructions"
+label_settings = SubResource("LabelSettings_yex6u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2136992635]
+z_index = -99
+layout_mode = 0
+offset_left = -90.0
+offset_top = -949.0
+offset_right = 704.0
+offset_bottom = 174.0
+scale = Vector2(2.645, 2.645)
+mouse_filter = 2
+texture = ExtResource("3_osod7")
+
+[connection signal="pressed" from="PlayGame/Button" to="PlayGame" method="_on_button_pressed"]
+[connection signal="pressed" from="Settings/Button" to="Settings" method="_on_button_pressed"]
+[connection signal="pressed" from="Instructions/Button" to="Instructions" method="_on_button_pressed"]

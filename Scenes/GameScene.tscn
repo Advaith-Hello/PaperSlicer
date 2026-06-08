@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://d3ngl2h77fvd5"]
+
+[ext_resource type="PackedScene" uid="uid://cbd2055lefgrg" path="res://Prefabs/Swiper.tscn" id="1_nhkr4"]
+[ext_resource type="PackedScene" uid="uid://eja5riwwn1sh" path="res://Prefabs/Spawner.tscn" id="2_7rqgy"]
+[ext_resource type="Script" uid="uid://cigcu36sjppul" path="res://Scripts/counter.gd" id="3_qxria"]
+[ext_resource type="Script" uid="uid://bu7btrrb3pfoa" path="res://Scripts/change_scene.gd" id="4_jwv4s"]
+[ext_resource type="Shader" uid="uid://52sjaa5aibw7" path="res://Shaders/timer.gdshader" id="5_kilg5"]
+[ext_resource type="Script" uid="uid://cc4q8aepx5fly" path="res://Scripts/timer.gd" id="5_lohlh"]
+[ext_resource type="Texture2D" uid="uid://dve8d7pc7bdjv" path="res://Assets/background.svg" id="7_x6js8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nhkr4"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_7rqgy"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_qxria"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_lohlh"]
+font_size = 96
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x6js8"]
+shader = ExtResource("5_kilg5")
+shader_parameter/amount = 1.0
+shader_parameter/color = Vector4(0, 0, 0, 0)
+
+[node name="MainScene" type="Node2D" unique_id=1608207195]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1634918695]
+
+[node name="Swiper" parent="." unique_id=1094025844 instance=ExtResource("1_nhkr4")]
+
+[node name="Spawner" parent="." unique_id=685666678 instance=ExtResource("2_7rqgy")]
+
+[node name="Label1" type="Label" parent="." unique_id=1463178378]
+offset_left = -942.0
+offset_top = -479.0
+offset_right = -793.0
+offset_bottom = -429.0
+text = "Points: 0"
+label_settings = SubResource("LabelSettings_nhkr4")
+script = ExtResource("3_qxria")
+mode = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1288024489]
+offset_left = -944.0
+offset_top = 473.0
+offset_right = -822.0
+offset_bottom = 523.0
+text = "FPS: 60"
+label_settings = SubResource("LabelSettings_7rqgy")
+script = ExtResource("3_qxria")
+
+[node name="Label3" type="Label" parent="." unique_id=1316430006]
+offset_left = 854.0
+offset_top = -488.0
+offset_right = 946.0
+offset_bottom = -438.0
+text = "00.00"
+label_settings = SubResource("LabelSettings_qxria")
+script = ExtResource("3_qxria")
+mode = 2
+
+[node name="MainMenu" type="Control" parent="." unique_id=470125455]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 719.0
+offset_top = 482.0
+offset_right = 759.0
+offset_bottom = 522.0
+scale = Vector2(0.3, 0.3)
+script = ExtResource("4_jwv4s")
+change_to_scene = "res://Scenes/LevelMenu.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=2116402104]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+
+[node name="Button" type="Button" parent="MainMenu" unique_id=2094528690]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="MainMenu" unique_id=1407453582]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_lohlh")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Border" type="ColorRect" parent="." unique_id=932972069]
+offset_left = -953.0
+offset_top = -533.0
+offset_right = 953.0
+offset_bottom = -494.0
+color = Color(0, 0, 0, 1)
+
+[node name="Timer" type="ColorRect" parent="." unique_id=1019623094]
+material = SubResource("ShaderMaterial_x6js8")
+offset_left = -949.0
+offset_top = -529.0
+offset_right = 949.0
+offset_bottom = -498.0
+script = ExtResource("5_lohlh")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=460938962]
+z_index = -99
+texture_filter = 1
+scale = Vector2(2.645, 2.645)
+texture = ExtResource("7_x6js8")
+
+[connection signal="pressed" from="MainMenu/Button" to="MainMenu" method="_on_button_pressed"]

@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/Builds/
+export.cfg
+export_presets.cfg
+.editorconfig
+*.import
+*.mono/

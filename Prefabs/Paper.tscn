@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cg3usg7gyqxor"]
+
+[ext_resource type="Script" uid="uid://wldpsa54jwvi" path="res://Scripts/paper.gd" id="1_lnceo"]
+[ext_resource type="Texture2D" uid="uid://cn6daqaoxqxjg" path="res://Assets/paper1.svg" id="1_rbapu"]
+[ext_resource type="PackedScene" uid="uid://3rjow2joltlr" path="res://Prefabs/PaperCut1.tscn" id="2_lddfn"]
+[ext_resource type="Shader" uid="uid://cvhyepq6g8fp1" path="res://Shaders/paper.gdshader" id="2_x4sye"]
+[ext_resource type="PackedScene" uid="uid://nx7dvdnjjv4g" path="res://Prefabs/PaperCut2.tscn" id="4_udpny"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rbapu"]
+size = Vector2(164, 230)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_udpny"]
+resource_local_to_scene = true
+shader = ExtResource("2_x4sye")
+shader_parameter/paper_num = true
+shader_parameter/slope = 0.0
+shader_parameter/cut_start_x = 1.0
+shader_parameter/cut_start_y = 0.2870000136325
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tyq8d"]
+resource_local_to_scene = true
+shader = ExtResource("2_x4sye")
+shader_parameter/paper_num = false
+shader_parameter/slope = 0.0
+shader_parameter/cut_start_x = 1.0
+shader_parameter/cut_start_y = 0.2870000136325
+
+[node name="Paper" type="Area2D" unique_id=1785435143 groups=["Paper"]]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_lnceo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95817380]
+shape = SubResource("RectangleShape2D_rbapu")
+
+[node name="MainSprite" type="Sprite2D" parent="." unique_id=428127550]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_rbapu")
+
+[node name="CutSprite1" parent="." unique_id=611265166 instance=ExtResource("2_lddfn")]
+material = SubResource("ShaderMaterial_udpny")
+
+[node name="CutSprite2" parent="." unique_id=287242283 instance=ExtResource("4_udpny")]
+material = SubResource("ShaderMaterial_tyq8d")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bb076qp56envk"]
+
+[ext_resource type="Script" uid="uid://b8y5tgbheclfu" path="res://Scripts/fade_out.gd" id="1_h1o20"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_r4ps8"]
+font_size = 96
+
+[node name="PointPopup" type="Label" unique_id=881983923]
+offset_left = -128.0
+offset_top = -98.0
+offset_right = 128.0
+offset_bottom = 98.0
+text = "+0"
+label_settings = SubResource("LabelSettings_r4ps8")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("1_h1o20")

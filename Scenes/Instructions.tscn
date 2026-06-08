@@ -1,0 +1,151 @@
+[gd_scene format=3 uid="uid://da2j2eohmokng"]
+
+[ext_resource type="Script" uid="uid://bu7btrrb3pfoa" path="res://Scripts/change_scene.gd" id="1_lf2ic"]
+[ext_resource type="Texture2D" uid="uid://wrjcsxjcujd" path="res://Assets/background_menu.svg" id="2_oscdv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_oscdv"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_vs51u"]
+font_size = 96
+
+[sub_resource type="LabelSettings" id="LabelSettings_8lqe2"]
+font_size = 96
+
+[node name="Instructions" type="Control" unique_id=1336113854]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Title" type="Label" parent="." unique_id=439255125]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 241.0
+offset_right = 947.0
+offset_bottom = 798.0
+text = "Hold down and slash 
+to cut paper
+You get more points based 
+on how evenly you cut 
+the paper
+Bubbles are bad, 
+do not slash them
+You have 60 seconds"
+label_settings = SubResource("LabelSettings_oscdv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayGame" type="Control" parent="." unique_id=1848328255]
+anchors_preset = 0
+offset_left = 899.0
+offset_top = 234.0
+offset_right = 939.0
+offset_bottom = 274.0
+script = ExtResource("1_lf2ic")
+change_to_scene = "res://Scenes/GameScene.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="PlayGame" unique_id=1740745816]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="PlayGame" unique_id=1956281303]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="PlayGame" unique_id=1068981054]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Play Game"
+label_settings = SubResource("LabelSettings_vs51u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="Control" parent="." unique_id=1532121515]
+anchors_preset = 0
+offset_left = 899.0
+offset_top = 427.0
+offset_right = 939.0
+offset_bottom = 467.0
+script = ExtResource("1_lf2ic")
+change_to_scene = "res://Scenes/LevelMenu.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="MainMenu" unique_id=1888949748]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="MainMenu" unique_id=1282504861]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="MainMenu" unique_id=998871743]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Main Menu"
+label_settings = SubResource("LabelSettings_vs51u")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="Control" parent="." unique_id=1031202570]
+anchors_preset = 0
+offset_left = 899.0
+offset_top = 620.0
+offset_right = 939.0
+offset_bottom = 660.0
+script = ExtResource("1_lf2ic")
+change_to_scene = "res://Scenes/Settings.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="Settings" unique_id=1853379999]
+layout_mode = 0
+offset_right = 804.0
+offset_bottom = 193.0
+color = Color(1, 0, 0.6039216, 1)
+
+[node name="Button" type="Button" parent="Settings" unique_id=1270909614]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 798.0
+offset_bottom = 187.0
+
+[node name="Label" type="Label" parent="Settings" unique_id=1282837478]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 791.0
+offset_bottom = 180.0
+text = "Settings"
+label_settings = SubResource("LabelSettings_8lqe2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=326486278]
+z_index = -99
+layout_mode = 0
+offset_left = -90.0
+offset_top = -949.0
+offset_right = 704.0
+offset_bottom = 174.0
+scale = Vector2(2.645, 2.645)
+mouse_filter = 2
+texture = ExtResource("2_oscdv")
+
+[connection signal="pressed" from="PlayGame/Button" to="PlayGame" method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenu/Button" to="MainMenu" method="_on_button_pressed"]
+[connection signal="pressed" from="Settings/Button" to="Settings" method="_on_button_pressed"]
